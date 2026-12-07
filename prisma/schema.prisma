@@ -1,0 +1,184 @@
+// codebymamoon.com — MySQL schema (Hostinger MySQL / MariaDB / any MySQL 5.7+)
+// After editing:  npx prisma db push   (creates/updates tables)
+//                 npx prisma generate  (also runs automatically on npm install / npm run build)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum MessageStatus {
+  unread
+  read
+  replied
+}
+
+// Admin authentication
+model AdminUser {
+  id           Int       @id @default(autoincrement())
+  email        String    @unique @db.VarChar(191)
+  name         String    @default("Admin") @db.VarChar(100)
+  passwordHash String    @db.VarChar(100)
+  tokenVersion Int       @default(0)
+  failedLogins Int       @default(0)
+  lockedUntil  DateTime?
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@map("admin_users")
+}
+
+// Blog / Articles
+model Post {
+  id              Int       @id @default(autoincrement())
+  title           String    @db.VarChar(200)
+  slug            String    @unique @db.VarChar(191)
+  excerpt         String    @default("") @db.VarChar(500)
+  content         String    @db.LongText // Markdown
+  coverImage      String    @default("") @db.VarChar(600)
+  tags            Json // ["n8n", "SAP B1"]
+  published       Boolean   @default(false)
+  publishedAt     DateTime?
+  readingMinutes  Int       @default(1)
+  metaTitle       String    @default("") @db.VarChar(160)
+  metaDescription String    @default("") @db.VarChar(320)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([published, publishedAt])
+  @@map("posts")
+}
+
+// FAQs (website + FAQ chat widget)
+model Faq {
+  id        Int      @id @default(autoincrement())
+  question  String   @db.VarChar(255)
+  answer    String   @db.Text
+  keywords  Json // extra words the chat bot should match, e.g. ["price", "cost", "rates"]
+  isActive  Boolean  @default(true)
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([isActive, order])
+  @@map("faqs")
+}
+
+// Hero / About / contact details (single row, key = "main")
+model Profile {
+  id           Int      @id @default(autoincrement())
+  key          String   @unique @default("main") @db.VarChar(20)
+  name         String   @default("Mamoon") @db.VarChar(80)
+  brand        String   @default("CodeByMamoon") @db.VarChar(60)
+  headline     String   @default("") @db.VarChar(255)
+  tagline      String   @default("") @db.VarChar(500)
+  roles        Json
+  avatarUrl    String   @default("") @db.VarChar(600)
+  bio          String   @db.Text
+  resumeUrl    String   @default("") @db.VarChar(600)
+  email        String   @default("") @db.VarChar(160)
+  phone        String   @default("") @db.VarChar(40)
+  whatsapp     String   @default("") @db.VarChar(40)
+  location     String   @default("") @db.VarChar(120)
+  availability String   @default("") @db.VarChar(80)
+  socials      Json
+  stats        Json
+  techStack    Json
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("profile")
+}
+
+// SEO & site settings (single row, key = "site")
+model Settings {
+  id                 Int      @id @default(autoincrement())
+  key                String   @unique @default("site") @db.VarChar(20)
+  siteName           String   @default("CodeByMamoon") @db.VarChar(60)
+  metaTitle          String   @default("") @db.VarChar(160)
+  metaDescription    String   @default("") @db.VarChar(320)
+  keywords           Json
+  ogImage            String   @default("") @db.VarChar(600)
+  twitterHandle      String   @default("") @db.VarChar(30)
+  googleVerification String   @default("") @db.VarChar(120)
+  bingVerification   String   @default("") @db.VarChar(120)
+  gaMeasurementId    String   @default("") @db.VarChar(20)
+  priceRange         String   @default("$$") @db.VarChar(10)
+  areaServed         Json
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@map("settings")
+}
+
+model Project {
+  id          Int      @id @default(autoincrement())
+  title       String   @db.VarChar(140)
+  slug        String   @unique @db.VarChar(191)
+  category    String   @default("fullstack") @db.VarChar(30)
+  summary     String   @default("") @db.VarChar(500)
+  description String   @db.Text
+  challenge   String   @db.Text
+  solution    String   @db.Text
+  results     Json
+  client      String   @default("") @db.VarChar(100)
+  year        String   @default("") @db.VarChar(10)
+  coverImage  String   @default("") @db.VarChar(600)
+  gallery     Json
+  techStack   Json
+  liveUrl     String   @default("") @db.VarChar(600)
+  repoUrl     String   @default("") @db.VarChar(600)
+  featured    Boolean  @default(false)
+  published   Boolean  @default(true)
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([published, order])
+  @@map("projects")
+}
+
+model Service {
+  id         Int      @id @default(autoincrement())
+  title      String   @db.VarChar(120)
+  slug       String   @unique @db.VarChar(191)
+  icon       String   @default("Sparkles") @db.VarChar(40)
+  summary    String   @default("") @db.VarChar(500)
+  features   Json
+  pricing    String   @default("") @db.VarChar(80)
+  engagement String   @default("") @db.VarChar(160)
+  accent     String   @default("violet") @db.VarChar(20)
+  published  Boolean  @default(true)
+  order      Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([published, order])
+  @@map("services")
+}
+
+// Contact form inquiries
+model Message {
+  id         Int           @id @default(autoincrement())
+  name       String        @db.VarChar(120)
+  email      String        @db.VarChar(160)
+  phone      String        @default("") @db.VarChar(40)
+  service    String        @default("") @db.VarChar(120)
+  budget     String        @default("") @db.VarChar(60)
+  details    String        @db.Text
+  status     MessageStatus @default(unread)
+  emailSent  Boolean       @default(false)
+  emailError String        @default("") @db.VarChar(300)
+  ip         String        @default("") @db.VarChar(64)
+  userAgent  String        @default("") @db.VarChar(300)
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  @@index([status, createdAt])
+  @@index([createdAt])
+  @@map("messages")
+}

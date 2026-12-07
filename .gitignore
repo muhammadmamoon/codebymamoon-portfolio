@@ -1,0 +1,10 @@
+node_modules
+.next
+.env.local
+.env*.local
+storage/
+*.log
+.DS_Store
+test/.mail/
+test/.shots/
+.env
