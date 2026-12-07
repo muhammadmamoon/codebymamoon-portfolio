@@ -1,0 +1,19 @@
+# CodeByMamoon
+
+> Portfolio and consultancy website of Mamoon — specializing in SAP Business One (HANA & SQL), Crystal Reports, Full-Stack Web Development (Next.js), and Cross-Platform Mobile Applications (React Native).
+
+## Core Services
+- **SAP Business One Consulting:** Service Layer API integrations, custom add-ons, approval workflows, and ERP automation.
+- **SAP Reporting & Analytics:** Custom Crystal Reports development, SAP HANA queries, and financial/inventory dashboards.
+- **Web & Mobile App Development:** Modern web applications with Next.js/TypeScript and Android/iOS mobile apps with React Native & Expo.
+
+## Key Pages
+- [Home](https://codebymamoon.com/): Overview of services, technical expertise, and featured work.
+- [Projects](https://codebymamoon.com/projects): Case studies covering SAP integrations, mobile apps, and web platforms.
+- [About](https://codebymamoon.com/about): Background, technical stack, and industry experience.
+- [Contact](https://codebymamoon.com/contact): Project inquiries and direct consultation form.
+
+## Contact & Consultation
+- **Website:** https://codebymamoon.com
+- **Book a 30-Min Meeting:** https://calendly.com/sap346044/30min
+- **Email:** sap346044@gmail.com
