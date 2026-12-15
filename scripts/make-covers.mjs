@@ -6,6 +6,8 @@ const covers = [
   { file: 'whatsapp-saas', title: 'Voice-to-Order SaaS', tag: 'WhatsApp · AI · Stripe', a: '#10b981', b: '#6d52ff', kind: 'chat' },
   { file: 'school-system', title: 'School Management', tag: 'Next.js · MySQL · Electron', a: '#f59e0b', b: '#ec4899', kind: 'table' },
   { file: 'n8n-automation', title: 'Lead-to-Invoice Flow', tag: 'n8n · AI agent · SAP B1', a: '#ec4899', b: '#6d52ff', kind: 'flow' },
+  { file: 'ai-ecommerce-store', title: 'AI E-commerce Store', tag: 'Next.js · Stripe · OpenAI', a: '#06b6d4', b: '#6d52ff', kind: 'chart' },
+  { file: 'skincare-pos', title: 'Skincare Clinic POS', tag: 'Next.js · MySQL · Billing', a: '#f472b6', b: '#f59e0b', kind: 'table' },
 ];
 
 function art(c) {
